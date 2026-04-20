@@ -1,0 +1,116 @@
+.adminContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardGrid {
+  display: flex;
+}
+
+/* Hamburger Button */
+.hamburgerButton {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #ffffff;
+  z-index: 1100;
+  cursor: pointer;
+}
+
+/* Sidebar */
+.sidebarModernFixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  background-color: #111827;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, width 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebarHeaderModern {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #374151;
+}
+
+.sidebarNavListModern {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.sidebarLinkModern {
+  text-decoration: none;
+  color: #d1d5db;
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebarLinkModern:hover {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+.activeSidebarLinkModern {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.sidebarFooterModern {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* Icon inside link */
+.sidebarIconModern {
+  font-size: 1.2rem;
+}
+
+/* Main content */
+.mainContent {
+  flex: 1;
+  margin-left: 250px;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburgerButton {
+    display: block;
+  }
+
+  .sidebarModernFixed {
+    transform: translateX(-100%);
+    width: 200px;
+  }
+
+  .sidebarModernFixed.open {
+    transform: translateX(0);
+  }
+
+  .mainContent {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}

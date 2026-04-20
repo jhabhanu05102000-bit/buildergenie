@@ -1,0 +1,921 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum UserType {
+  ADMIN
+  CONSULTANT
+  CONTRACTOR
+  CUSTOMER
+  VENDOR
+}
+
+enum ProductStatus {
+  ACTIVE
+  INACTIVE
+  OUT_OF_STOCK
+}
+
+enum PriceType {
+  PER_UNIT
+  PER_SQ_FT
+  PER_SQ_YARD
+  PER_METER
+  FIXED
+}
+
+enum EstimateStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum ProjectStatus {
+  PENDING_APPROVAL
+  APPROVED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  DELAYED
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  RAZORPAY
+  CASH
+  BANK_TRANSFER
+  CHEQUE
+}
+
+enum UpdateType {
+  PROGRESS_UPDATE
+  SITE_VISIT
+  MATERIAL_DELIVERY
+  WORK_COMPLETION
+  ISSUE_REPORT
+  GENERAL_UPDATE
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  DOCUMENT
+  AUDIO
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  VIDEO
+  DOCUMENT
+  AUDIO
+}
+
+enum DocumentType {
+  CONTRACT
+  DRAWING
+  PHOTO
+  INVOICE
+  RECEIPT
+  PERMIT
+  OTHER
+}
+
+enum NotificationType {
+  PROJECT_UPDATE
+  MILESTONE_DUE
+  PAYMENT_DUE
+  MESSAGE_RECEIVED
+  SITE_VISIT_SCHEDULED
+  QUOTATION_UPDATED
+  GENERAL
+}
+
+// Models
+model User {
+  id             String    @id @default(uuid())
+  name           String
+  email          String?   @unique
+  createdAt      DateTime  @default(now()) @map("created_at")
+  password       String?
+  phone          String?   @unique
+  status         Boolean   @default(true)
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  userType       UserType  @default(CUSTOMER)
+  
+  // Profile information
+  profileImage   String?   @map("profile_image")
+  address        String?
+  city           String?
+  state          String?
+  pincode        String?
+  
+  // Existing relations
+  vendorProducts Product[] @relation("UserToProducts")
+  reviews        Review[]
+  vendorProfile  Vendor?
+  
+  // New relations for estimates and projects
+  properties    Property[]
+  estimates     Estimate[]
+  estimateAttachments EstimateAttachment[]
+  estimateComments EstimateComment[]
+  
+  // Project management relations
+  consultantProjects Project[] @relation("ConsultantProjects")
+  contractorProjects Project[] @relation("ContractorProjects")
+  adminProjects     Project[] @relation("AdminProjects")
+  consultantEstimates Estimate[] @relation("EstimateConsultant")
+  assignedEstimates   EstimateManager[]
+  assignedByEstimates EstimateManager[] @relation("EstimateManagerAssigner")
+  projectUpdates    ProjectUpdate[]
+  projectChatMessages ProjectChatMessage[]
+  projectDocuments  ProjectDocument[]
+  
+  // Notifications
+  notifications Notification[]
+  
+  // Service provider relations
+  providerServices ProviderService[]
+
+  // Authentication
+  otp            String?   @default("123456")
+  
+  @@index([userType])
+}
+
+model Category {
+  id            String         @id @default(uuid())
+  name          String
+  slug          String         @unique
+  imageUrl      String?        @map("image_url")
+  imageKey      String?        @map("image_key")
+  imageFileName String?        @map("image_file_name")
+  imageFileType String?        @map("image_file_type")
+  imageFileSize Int?           @map("image_file_size")
+  description   String
+  displayOrder  Int            @default(0) @map("display_order")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  status        Boolean        @default(true)
+  products      Product[]
+  subcategories Subcategory[]
+  addons        Addon[]
+  models        Model[]
+  
+  // New relations
+  estimateCategories EstimateCategory[]
+  estimateConfigurations EstimateConfiguration[]
+}
+
+model Subcategory {
+  id            String    @id @default(uuid())
+  categoryId    String    @map("category_id")
+  name          String
+  slug          String
+  description   String
+  imageUrl      String?   @map("image_url")
+  imageKey      String?   @map("image_key")
+  imageFileName String?   @map("image_file_name")
+  imageFileType String?   @map("image_file_type")
+  imageFileSize Int?      @map("image_file_size")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  status        Boolean   @default(true)
+  products      Product[]
+  category      Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  models        Model[]
+  
+  // New relations
+  estimateServices EstimateService[]
+
+  @@unique([categoryId, slug])
+}
+
+model Product {
+  id               String                 @id @default(uuid())
+  name             String
+  description      String
+  price            Decimal                @db.Decimal(10, 2)
+  buildingMaterial Decimal?               @map("building_material") @db.Decimal(10, 2)
+  categoryId       String?                @map("category_id")
+  createdAt        DateTime               @default(now()) @map("created_at")
+  discount         Decimal?               @map("discount") @db.Decimal(5, 2)
+  fixedCost        Decimal?               @map("fixed_cost") @db.Decimal(10, 2)
+  imageFileName    String?                @map("image_file_name")
+  imageFileSize    Int?                   @map("image_file_size")
+  imageFileType    String?                @map("image_file_type")
+  imageKey         String?                @map("image_key")
+  imageUrl         String?                @map("image_url")
+  labourCost       Decimal?               @map("labour_cost") @db.Decimal(10, 2)
+  priceType        PriceType              @default(PER_UNIT) @map("price_type")
+  profitMargin     Decimal?               @map("profit_margin") @db.Decimal(5, 2)
+  shippingCost     Decimal?               @map("shipping_cost") @db.Decimal(10, 2)
+  slug             String?                @unique
+  status           ProductStatus          @default(ACTIVE)
+  subcategoryId    String?                @map("subcategory_id")
+  updatedAt        DateTime               @updatedAt @map("updated_at")
+  vendorId         String?                @map("vendor_id")
+  stoneType        String?                @map("stone_type")
+  kitchenType      String?                @map("kitchen_type")
+  faqs             FAQ[]
+  category         Category?              @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subcategory      Subcategory?           @relation(fields: [subcategoryId], references: [id], onDelete: Cascade)
+  vendor           User?                  @relation("UserToProducts", fields: [vendorId], references: [id])
+  features         ProductFeature[]
+  specifications   ProductSpecification[]
+  relatedProducts  RelatedProduct[]       @relation("ProductToRelated")
+  relatedTo        RelatedProduct[]       @relation("RelatedToProduct")
+  reviews          Review[]
+  modelProducts    ModelProduct[]
+  featuredProduct  FeaturedProduct?
+  
+  // New relations
+  estimateServices EstimateService[]
+}
+
+model Addon {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  imageUrl      String?   @map("image_url")
+  categoryId    String    @map("category_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  status        Boolean   @default(true)
+  category      Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  addonProducts AddonProduct[]
+  
+  // New relations
+  estimateAddons EstimateAddon[]
+}
+
+model AddonProduct {
+  id              String   @id @default(uuid())
+  addonId         String   @map("addon_id")
+  name            String
+  description     String?
+  price           Decimal  @db.Decimal(10, 2)
+  imageUrl        String?  @map("image_url")
+  labourCost      Decimal? @map("labour_cost") @db.Decimal(10, 2)
+  buildingMaterial Decimal? @map("building_material") @db.Decimal(10, 2)
+  fixedCost       Decimal? @map("fixed_cost") @db.Decimal(10, 2)
+  profitMargin    Decimal? @map("profit_margin") @db.Decimal(5, 2)
+  discount        Decimal? @map("discount") @db.Decimal(5, 2)
+  shippingCost    Decimal? @map("shipping_cost") @db.Decimal(10, 2)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  status          Boolean  @default(true)
+  addon           Addon    @relation(fields: [addonId], references: [id], onDelete: Cascade)
+  
+  // New relations
+  estimateAddons EstimateAddon[]
+}
+
+model Model {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  categoryId    String    @map("category_id")
+  subcategoryId String    @map("subcategory_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  status        Boolean   @default(true)
+  category      Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subcategory   Subcategory @relation(fields: [subcategoryId], references: [id], onDelete: Cascade)
+  modelProducts ModelProduct[]
+  estimateServices EstimateService[]
+}
+
+model ModelProduct {
+  id        String   @id @default(uuid())
+  modelId   String   @map("model_id")
+  productId String   @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  model     Model    @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([modelId, productId])
+}
+
+model FAQ {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  productId String   @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductFeature {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  productId   String   @map("product_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductSpecification {
+  id          String   @id @default(uuid())
+  name        String
+  value       String
+  unit        String?
+  productId   String   @map("product_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model RelatedProduct {
+  id            String   @id @default(uuid())
+  productId     String   @map("product_id")
+  relatedToId   String   @map("related_to_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  product       Product  @relation("ProductToRelated", fields: [productId], references: [id], onDelete: Cascade)
+  relatedTo     Product  @relation("RelatedToProduct", fields: [relatedToId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, relatedToId])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int
+  comment   String?
+  productId String   @map("product_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FeaturedProduct {
+  id          String   @id @default(uuid())
+  productId   String   @unique @map("product_id")
+  displayOrder Int     @default(0) @map("display_order")
+  isPremium   Boolean  @default(false) @map("is_premium")
+  collection  String?  // e.g., "DESIGNER COLLECTION", "PREMIUM CLASS", "ARTISAN CRAFT"
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([displayOrder])
+  @@map("featured_products")
+}
+
+model Vendor {
+  id          String   @id @default(uuid())
+  userId      String   @unique @map("user_id")
+  companyName String   @map("company_name")
+  gstNumber   String?  @map("gst_number")
+  panNumber   String?  @map("pan_number")
+  address     String?
+  city        String?
+  state       String?
+  pincode     String?
+  website     String?
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// New Models for Project Management
+
+model Property {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  name        String
+  address     String?
+  totalArea   Decimal  @map("total_area") @db.Decimal(10, 2)
+  areaUnit    String   @map("area_unit") @default("sqft")
+  bhkCount    Int      @map("bhk_count")
+  propertyType String? @map("property_type")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rooms       Room[]
+  estimates   Estimate[]
+  
+  @@index([userId])
+}
+
+model Estimate {
+  id             String   @id @default(uuid())
+  propertyId     String   @map("property_id")
+  userId         String   @map("user_id")
+  estimateNumber String   @unique @map("estimate_number")
+  status         EstimateStatus @default(DRAFT)
+  totalAmount    Decimal  @map("total_amount") @db.Decimal(12, 2) @default(0)
+  currency       String   @default("INR")
+  validUntil     DateTime? @map("valid_until")
+  notes          String?
+  
+  // New fields for project conversion
+  isConvertedToProject Boolean @default(false) @map("is_converted_to_project")
+  convertedAt          DateTime? @map("converted_at")
+  
+  // Manager assignment
+  consultantId   String? @map("consultant_id")
+  
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  property      Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consultant    User?    @relation("EstimateConsultant", fields: [consultantId], references: [id])
+  categories    EstimateCategory[]
+  configurations EstimateConfiguration[]
+  attachments   EstimateAttachment[]
+  comments      EstimateComment[]
+  versions      EstimateVersion[]
+  managers      EstimateManager[]
+  project       Project?
+  
+  @@index([propertyId])
+  @@index([userId])
+  @@index([consultantId])
+  @@index([status])
+  @@index([isConvertedToProject])
+}
+
+model Room {
+  id         String   @id @default(uuid())
+  propertyId String   @map("property_id")
+  roomKey    String   @map("room_key")
+  roomName   String   @map("room_name")
+  roomType   String   @map("room_type")
+  roomOrder  Int      @map("room_order")
+  createdAt  DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  services   EstimateService[]
+  configurations EstimateConfiguration[]
+  
+  @@index([propertyId])
+  @@index([roomKey])
+}
+
+model EstimateCategory {
+  id         String   @id @default(uuid())
+  estimateId String   @map("estimate_id")
+  categoryId String   @map("category_id")
+  categoryName String @map("category_name")
+  totalArea  Decimal? @map("total_area") @db.Decimal(10, 2)
+  areaUnit   String   @map("area_unit") @default("sqft")
+  createdAt  DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  estimate   Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id])
+  services   EstimateService[]
+  
+  @@index([estimateId])
+  @@index([categoryId])
+}
+
+model EstimateService {
+  id                 String   @id @default(uuid())
+  estimateCategoryId String   @map("estimate_category_id")
+  roomId             String   @map("room_id")
+  subcategoryId      String   @map("subcategory_id")
+  subcategoryName    String   @map("subcategory_name")
+  productId          String?  @map("product_id")
+  productName        String   @map("product_name")
+  productDescription String?  @map("product_description")
+  productImageUrl    String?  @map("product_image_url")
+  
+  // Model reference
+  modelId            String?  @map("model_id")
+  
+  // Size and dimensions
+  sizeId             String?  @map("size_id")
+  sizeName           String?  @map("size_name")
+  width              Decimal? @db.Decimal(8, 2)
+  height             Decimal? @db.Decimal(8, 2)
+  thickness          Decimal? @db.Decimal(5, 2)
+  area               Decimal  @db.Decimal(10, 2)
+  areaUnit           String   @map("area_unit") @default("sqft")
+  
+  // Pricing
+  unitPrice          Decimal  @map("unit_price") @db.Decimal(10, 2)
+  quantity           Int      @default(1)
+  totalPrice         Decimal  @map("total_price") @db.Decimal(12, 2)
+  
+  // Additional details
+  customNotes        String?  @map("custom_notes")
+  
+  // New fields for contractor updates
+  contractorUpdated    Boolean @default(false) @map("contractor_updated")
+  contractorNotes      String? @map("contractor_notes")
+  updatedDimensions    Json?   @map("updated_dimensions")
+  updatedProducts      Json?   @map("updated_products")
+  
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  estimateCategory   EstimateCategory @relation(fields: [estimateCategoryId], references: [id], onDelete: Cascade)
+  room               Room             @relation(fields: [roomId], references: [id])
+  subcategory        Subcategory      @relation(fields: [subcategoryId], references: [id])
+  product            Product?         @relation(fields: [productId], references: [id])
+  model              Model?           @relation(fields: [modelId], references: [id])
+  addons             EstimateAddon[]
+  
+  @@index([estimateCategoryId])
+  @@index([roomId])
+  @@index([subcategoryId])
+  @@index([productId])
+  @@index([contractorUpdated])
+}
+
+model EstimateConfiguration {
+  id         String   @id @default(uuid())
+  estimateId String   @map("estimate_id")
+  roomId     String   @map("room_id")
+  categoryId String   @map("category_id")
+  
+  // Category-specific configurations
+  wardrobeLengthType String? @map("wardrobe_length_type")
+  tvUnitLengthType   String? @map("tv_unit_length_type")
+  kitchenType        String? @map("kitchen_type")
+  wallSurface        String? @map("wall_surface")
+  
+  // Door configurations
+  doorCount          Int?    @map("door_count") @default(1)
+  
+  // Bathroom configurations
+  bathroomArea       Decimal? @map("bathroom_area") @db.Decimal(10, 2)
+  bathroomAreaUnit   String? @map("bathroom_area_unit") @default("sqft")
+  
+  createdAt          DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  estimate           Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  room               Room     @relation(fields: [roomId], references: [id])
+  category           Category @relation(fields: [categoryId], references: [id])
+  
+  @@index([estimateId])
+  @@index([roomId])
+  @@index([categoryId])
+}
+
+model EstimateAddon {
+  id                 String   @id @default(uuid())
+  estimateServiceId  String   @map("estimate_service_id")
+  addonId            String   @map("addon_id")
+  addonName          String   @map("addon_name")
+  addonProductId     String?  @map("addon_product_id")
+  addonProductName   String   @map("addon_product_name")
+  unitPrice          Decimal  @map("unit_price") @db.Decimal(10, 2)
+  quantity           Int      @default(1)
+  totalPrice         Decimal  @map("total_price") @db.Decimal(12, 2)
+  createdAt          DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  estimateService    EstimateService @relation(fields: [estimateServiceId], references: [id], onDelete: Cascade)
+  addon              Addon           @relation(fields: [addonId], references: [id])
+  addonProduct       AddonProduct?   @relation(fields: [addonProductId], references: [id])
+  
+  @@index([estimateServiceId])
+  @@index([addonId])
+  @@index([addonProductId])
+}
+
+model EstimateAttachment {
+  id         String   @id @default(uuid())
+  estimateId String   @map("estimate_id")
+  fileName   String   @map("file_name")
+  fileUrl    String   @map("file_url")
+  fileType   String?  @map("file_type")
+  fileSize   Int?
+  uploadedBy String   @map("uploaded_by")
+  createdAt  DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  estimate   Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [uploadedBy], references: [id])
+  
+  @@index([estimateId])
+  @@index([uploadedBy])
+}
+
+model EstimateComment {
+  id         String   @id @default(uuid())
+  estimateId String   @map("estimate_id")
+  userId     String   @map("user_id")
+  comment    String
+  isInternal Boolean  @default(false) @map("is_internal")
+  createdAt  DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  estimate   Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id])
+  
+  @@index([estimateId])
+  @@index([userId])
+}
+
+model EstimateVersion {
+  id             String   @id @default(uuid())
+  estimateId     String   @map("estimate_id")
+  versionNumber  Int
+  changesSummary String?  @map("changes_summary")
+  createdBy      String   @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  estimate       Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  
+  @@index([estimateId])
+  @@index([createdBy])
+}
+
+model EstimateManager {
+  id         String   @id @default(uuid())
+  estimateId String   @map("estimate_id")
+  managerId  String   @map("manager_id")
+  assignedAt DateTime @default(now()) @map("assigned_at")
+  assignedBy String   @map("assigned_by")
+  
+  // Relations
+  estimate   Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  manager    User     @relation(fields: [managerId], references: [id])
+  assigner   User     @relation("EstimateManagerAssigner", fields: [assignedBy], references: [id])
+  
+  @@unique([estimateId, managerId])
+  @@index([estimateId])
+  @@index([managerId])
+}
+
+model Project {
+  id              String        @id @default(uuid())
+  estimateId      String        @unique @map("estimate_id")
+  projectNumber   String        @unique @map("project_number")
+  status          ProjectStatus @default(PENDING_APPROVAL)
+  
+  // Project Details
+  title           String
+  description     String?
+  startDate       DateTime?     @map("start_date")
+  endDate         DateTime?     @map("end_date")
+  actualStartDate DateTime?     @map("actual_start_date")
+  actualEndDate   DateTime?     @map("actual_end_date")
+  
+  // Team Assignment
+  consultantId    String?       @map("consultant_id")
+  contractorId    String?       @map("contractor_id")
+  adminId         String        @map("admin_id")
+  
+  // Financial
+  totalAmount     Decimal       @map("total_amount") @db.Decimal(12, 2)
+  advanceAmount   Decimal?      @map("advance_amount") @db.Decimal(12, 2)
+  advancePaid     Boolean       @default(false) @map("advance_paid")
+  advancePaidAt   DateTime?     @map("advance_paid_at")
+  advancePaymentMethod PaymentMethod? @map("advance_payment_method")
+  
+  // Site Visit
+  siteVisitDone   Boolean       @default(false) @map("site_visit_done")
+  siteVisitDate   DateTime?     @map("site_visit_date")
+  siteVisitNotes  String?       @map("site_visit_notes")
+  
+  // Final Quotation
+  finalQuotationAmount Decimal? @map("final_quotation_amount") @db.Decimal(12, 2)
+  quotationApproved    Boolean  @default(false) @map("quotation_approved")
+  quotationApprovedAt   DateTime? @map("quotation_approved_at")
+  
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  
+  // Relations
+  estimate        Estimate      @relation(fields: [estimateId], references: [id])
+  consultant      User?         @relation("ConsultantProjects", fields: [consultantId], references: [id])
+  contractor      User?         @relation("ContractorProjects", fields: [contractorId], references: [id])
+  admin           User          @relation("AdminProjects", fields: [adminId], references: [id])
+  milestones      ProjectMilestone[]
+  payments        ProjectPayment[]
+  updates         ProjectUpdate[]
+  chatMessages    ProjectChatMessage[]
+  documents       ProjectDocument[]
+  
+  @@index([consultantId])
+  @@index([contractorId])
+  @@index([adminId])
+  @@index([status])
+}
+
+model ProjectMilestone {
+  id          String   @id @default(uuid())
+  projectId   String   @map("project_id")
+  title       String
+  description String?
+  dueDate     DateTime @map("due_date")
+  completedAt DateTime? @map("completed_at")
+  status      MilestoneStatus @default(PENDING)
+  order       Int
+  amount      Decimal? @map("amount") @db.Decimal(10, 2)
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  payments    ProjectPayment[]
+  
+  @@index([projectId])
+  @@index([status])
+}
+
+model ProjectPayment {
+  id              String        @id @default(uuid())
+  projectId       String        @map("project_id")
+  milestoneId     String?       @map("milestone_id")
+  amount          Decimal       @db.Decimal(10, 2)
+  paymentMethod   PaymentMethod
+  paymentStatus   PaymentStatus @default(PENDING)
+  paymentDate     DateTime?     @map("payment_date")
+  razorpayOrderId String?       @map("razorpay_order_id")
+  razorpayPaymentId String?     @map("razorpay_payment_id")
+  receiptNumber   String        @unique @map("receipt_number")
+  receiptPdfUrl   String?       @map("receipt_pdf_url")
+  notes           String?
+  
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  
+  // Relations
+  project         Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  milestone       ProjectMilestone? @relation(fields: [milestoneId], references: [id])
+  
+  @@index([projectId])
+  @@index([milestoneId])
+  @@index([paymentStatus])
+}
+
+model ProjectUpdate {
+  id          String   @id @default(uuid())
+  projectId   String   @map("project_id")
+  userId      String   @map("user_id")
+  updateType  UpdateType
+  title       String
+  description String
+  progress    Int?
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id])
+  media       ProjectUpdateMedia[]
+  
+  @@index([projectId])
+  @@index([userId])
+  @@index([updateType])
+}
+
+model ProjectUpdateMedia {
+  id              String   @id @default(uuid())
+  projectUpdateId String   @map("project_update_id")
+  mediaType       MediaType
+  mediaUrl        String   @map("media_url")
+  mediaKey        String?  @map("media_key")
+  fileName        String?  @map("file_name")
+  fileSize        Int?
+  thumbnailUrl    String?  @map("thumbnail_url")
+  
+  createdAt       DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  projectUpdate   ProjectUpdate @relation(fields: [projectUpdateId], references: [id], onDelete: Cascade)
+  
+  @@index([projectUpdateId])
+}
+
+model ProjectChatMessage {
+  id          String   @id @default(uuid())
+  projectId   String   @map("project_id")
+  userId      String   @map("user_id")
+  message     String
+  messageType MessageType @default(TEXT)
+  mediaUrl    String?  @map("media_url")
+  mediaKey    String?  @map("media_key")
+  fileName    String?  @map("file_name")
+  fileSize    Int?
+  
+  // Reply functionality
+  replyToId   String?  @map("reply_to_id")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id])
+  replyTo     ProjectChatMessage? @relation("MessageReplies", fields: [replyToId], references: [id])
+  replies     ProjectChatMessage[] @relation("MessageReplies")
+  
+  @@index([projectId])
+  @@index([userId])
+  @@index([replyToId])
+}
+
+model ProjectDocument {
+  id          String   @id @default(uuid())
+  projectId   String   @map("project_id")
+  userId      String   @map("user_id")
+  documentType DocumentType
+  title       String
+  description String?
+  fileUrl     String   @map("file_url")
+  fileKey     String?  @map("file_key")
+  fileName    String
+  fileSize    Int
+  fileType    String
+  isPublic    Boolean  @default(false) @map("is_public")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id])
+  
+  @@index([projectId])
+  @@index([userId])
+  @@index([documentType])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+}
+
+// Service model for legacy services API
+model Service {
+  id              Int      @id @default(autoincrement())
+  name            String
+  description     String?
+  price           Float
+  durationMinutes Int?
+  image           String?
+  category        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  providerServices ProviderService[]
+
+  @@map("services")
+}
+
+model ProviderService {
+  id        Int      @id @default(autoincrement())
+  serviceId Int
+  providerId String
+  createdAt DateTime @default(now())
+
+  service  Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  provider User     @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceId, providerId])
+  @@map("provider_services")
+}

@@ -1,0 +1,45 @@
+Total Categories: 11
+
+Category: Painting (Status: true)
+  - Subcategory: Standard Painting (Status: true)
+    * Product: Premium Painting Package (Status: ACTIVE)
+
+Category: False Ceiling (Status: true)
+  - Subcategory: Standard False Ceiling (Status: true)
+    * Product: Premium False Ceiling Package (Status: ACTIVE)
+
+Category: Flooring (Status: true)
+  - Subcategory: Standard Flooring (Status: true)
+    * Product: Premium Flooring Package (Status: ACTIVE)
+
+Category: Door (Status: true)
+  - Subcategory: Standard Door (Status: true)
+    * Product: Premium Door Package (Status: ACTIVE)
+
+Category: Wardrobe (Status: true)
+  - Subcategory: Standard Wardrobe (Status: true)
+    * Product: Premium Wardrobe Package (Status: ACTIVE)
+
+Category: TV Unit (Status: true)
+  - Subcategory: Standard TV Unit (Status: true)
+    * Product: Premium TV Unit Package (Status: ACTIVE)
+
+Category: Window (Status: true)
+  - Subcategory: Standard Window (Status: true)
+    * Product: Premium Window Package (Status: ACTIVE)
+
+Category: Kitchen Work (Status: true)
+  - Subcategory: Standard Kitchen Work (Status: true)
+    * Product: Premium Kitchen Work Package (Status: ACTIVE)
+
+Category: Wall Decor (Status: true)
+  - Subcategory: Standard Wall Decor (Status: true)
+    * Product: Premium Wall Decor Package (Status: ACTIVE)
+
+Category: Bathroom Work (Status: true)
+  - Subcategory: Standard Bathroom Work (Status: true)
+    * Product: Premium Bathroom Work Package (Status: ACTIVE)
+
+Category: Electrical Work (Status: true)
+  - Subcategory: Standard Electrical Work (Status: true)
+    * Product: Premium Electrical Work Package (Status: ACTIVE)

@@ -1,0 +1,426 @@
+/* ========== HOW IT WORK SECTION ========== */
+
+.howItWorkUnifiedWrapper {
+	width: 100%;
+	padding: 80px 20px 120px;
+	background: url("/images/howItWork.webp") center/cover no-repeat;
+	position: relative;
+	background-attachment: fixed;
+}
+
+.howItWorkUnifiedWrapper::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(255, 255, 255, 0.6);
+	backdrop-filter: blur(2px);
+	z-index: 0;
+}
+
+/* HEADER */
+
+.howItWorkStepper {
+	position: relative;
+	z-index: 2;
+	max-width: 1200px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.howItWorkTitle {
+	font-size: 32px;
+	font-weight: 700;
+	color: #1a202c;
+	margin-bottom: 10px;
+}
+
+.howItWorkSubtitle {
+	font-size: 15px;
+	color: #6b7280;
+	max-width: 600px;
+	margin: 0 auto 50px;
+	line-height: 1.6;
+}
+
+/* STEPPER */
+
+.stepperRow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	flex-wrap: nowrap;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+/* STEP CARD */
+
+.stepCard {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+
+	width: 170px;
+	flex: 0 0 170px;
+	height: 280px;
+
+	background: rgba(255, 255, 255, 0.95);
+	border: 1px solid rgba(0, 0, 0, 0.05);
+	border-radius: 18px;
+	padding: 30px 14px 20px;
+	text-align: center;
+
+	box-shadow: 
+		0 10px 30px rgba(0, 0, 0, 0.04),
+		0 4px 8px rgba(0, 0, 0, 0.02);
+
+	transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.stepCard:hover {
+	transform: translateY(-6px);
+	box-shadow:
+		0 18px 30px rgba(0, 0, 0, 0.08),
+		0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* STEP NUMBER */
+
+.stepNumber {
+	font-size: 11px;
+	font-weight: 700;
+	color: #e53e3e;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.activeCard {
+	border: 1px solid #fee2e2 !important;
+	box-shadow: 0 0 25px rgba(239, 68, 68, 0.12) !important;
+}
+
+/* ICON */
+
+.iconWrapper {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background: #1e293b;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 18px;
+	transition: all 0.3s ease;
+	flex-shrink: 0; /* Prevents oval shape */
+}
+
+.activeIcon {
+	background: #233e82;
+}
+
+/* IMAGE SIZE CONTROL */
+.iconWrapper img {
+	width: 28px;
+	height: 28px;
+	filter: brightness(0) invert(1);
+	flex-shrink: 0;
+}
+
+/* TEXT */
+
+.stepTitle {
+	font-size: 16px;
+	font-weight: 700;
+	margin-bottom: 12px;
+	color: #111827;
+	line-height: 1.2;
+}
+
+.stepDescription {
+	font-size: 13px;
+	color: #6b7280;
+	line-height: 1.5;
+	padding: 0 4px;
+}
+
+/* ARROW */
+
+.stepArrowWrapper {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #e2e8f0;
+	transition: color 0.3s ease;
+}
+
+.activeArrow {
+	color: #e53e3e;
+}
+
+.stepArrowIcon {
+	width: 28px;
+	height: 28px;
+}
+
+/* ================= BOTTOM CONTENT ================= */
+
+.howItWorkMainContent {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	justify-content: center;
+	transform: translateY(50%);
+}
+
+.hwContentSection {
+	background: #fff;
+	padding: 28px 30px;
+	border-radius: 14px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+	width: 100%;
+	max-width: 520px;
+}
+
+.hwMainTitle {
+	font-size: 18px;
+	font-weight: 700;
+	color: #2f4b8f;
+	margin-bottom: 8px;
+}
+
+.hwSubText {
+	font-size: 13px;
+	color: #6b7280;
+	margin-bottom: 14px;
+}
+
+.hwOptionsRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 18px;
+}
+
+.hwOption {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: #374151;
+	cursor: pointer;
+}
+
+.hwOption:hover {
+	color: #3b5bcc;
+}
+
+.hwFreeText {
+	margin-left: 6px;
+	font-size: 12px;
+	color: #9ca3af;
+}
+
+.hwStartBtn {
+	display: block;
+	margin: 0 auto;
+	background: #3b5bcc;
+	color: #fff;
+	padding: 10px 20px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	border: none;
+	cursor: pointer;
+	width: 200px;
+	transition: 0.3s;
+}
+
+.hwStartBtn:hover {
+	background: #2f4bb5;
+}
+
+/* ================= TESTIMONIAL SECTION ================= */
+
+.bottomSection {
+	position: relative;
+	margin-top: 140px;
+	padding: 50px 0;
+	background: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.carouselWrapper {
+	width: 100%;
+	max-width: 950px;
+	margin: 0 auto;
+}
+
+.carouselViewport {
+	overflow: hidden;
+	max-width: 900px;
+	width: 100%;
+	margin: 0 auto;
+}
+
+.carouselContainer {
+	display: flex;
+}
+.carouselContainerInner {
+	display: flex;
+}
+
+.carouselSlide {
+	flex: 0 0 100%;
+	padding: 0 10px;
+	box-sizing: border-box;
+}
+
+.testimonialCard {
+	background: #fff;
+	padding: 22px;
+	border-radius: 14px;
+	box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+	min-height: 180px;
+	transition: 0.3s ease;
+}
+
+.testimonialCard:hover {
+	transform: translateY(-4px);
+}
+
+.user {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.user img {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.project {
+	font-weight: 600;
+	margin-top: 10px;
+}
+
+.desc {
+	font-size: 13px;
+	color: #6b7280;
+	margin-top: 6px;
+}
+
+.stars {
+	font-size: 14px;
+	color: #fbbf24;
+}
+
+/* ARROWS */
+
+.carouselBtn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	border: none;
+	background: #fff;
+	font-size: 22px;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+	z-index: 2;
+}
+
+.carouselBtn:first-of-type {
+	left: 20px;
+}
+
+.carouselBtn:last-of-type {
+	right: 20px;
+}
+
+.carouselBtn:hover {
+	background: #f9fafb;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+	.stepperRow {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 30px;
+	}
+
+	.stepCard {
+		width: 100%;
+		flex: 0 0 100%;
+	}
+
+	/* Hide arrows on tablet when wrapping */
+	.stepArrowWrapper {
+		display: none;
+	}
+
+	.hwOptionsRow {
+		flex-direction: column;
+	}
+
+	.carouselSlide {
+		flex: 0 0 50%;
+	}
+
+	.carouselBtn {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.carouselSlide {
+		flex: 0 0 100%;
+	}
+
+	.stepCard {
+		width: 100%;
+		flex: 0 0 100%;
+	}
+
+	.howItWorkMainContent {
+		transform: none;
+		margin-top: 30px;
+		padding: 0 16px;
+	}
+
+	/* card spacing fix */
+	.hwContentSection {
+		width: 100%;
+		max-width: 100%;
+		margin: 0 auto;
+		padding: 20px;
+		border-radius: 14px;
+	}
+
+	/* stack options properly */
+	.hwOptionsRow {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+
+	/* better button (same design, just responsive) */
+	.hwStartBtn {
+		width: 100%;
+		margin-top: 10px;
+	}
+}

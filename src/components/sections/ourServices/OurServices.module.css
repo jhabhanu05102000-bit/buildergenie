@@ -1,0 +1,139 @@
+.ourServiesWrapper {
+	width: 100%;
+}
+.scrollContainer {
+	overflow: hidden;
+	width: 100%;
+	padding-block: 30px;
+}
+
+.scrollContent {
+	display: flex;
+	padding-bottom: 10px;
+	animation: scroll var(--scroll-speed, 20s) linear infinite;
+	will-change: transform;
+}
+
+.scrollContainer:hover .scrollContent {
+	animation-play-state: paused;
+}
+
+.reverse {
+	animation-direction: reverse;
+}
+
+@keyframes scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(calc(-1 * var(--scroll-width, 0px)));
+	}
+}
+
+.row {
+	display: flex;
+	gap: 10px;
+	margin-inline: 5px;
+}
+
+.ourServiesContainer {
+	display: flex;
+	flex-direction: column;
+}
+
+.ourServiesCard {
+	display: flex;
+	align-items: center;
+	background-color: var(--color-background);
+	border-radius: var(--radius-lg);
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+	padding: var(--spacing-sm) var(--spacing-md);
+	min-width: 160px;
+	gap: var(--spacing-sm);
+	transition: all var(--transition-base);
+	flex-shrink: 0;
+	border: 1px solid var(--color-border-light);
+}
+
+.ourServiesCard:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+	border-color: var(--color-primary-light);
+}
+
+.serviceIcon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.serviceIcon svg {
+	width: 20px !important;
+	height: 20px !important;
+	color: var(--color-primary);
+}
+
+.serviceTitle {
+	font-family: var(--font-family-secondary);
+	font-size: 11px;
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+	margin: 0;
+	line-height: 1.2;
+	text-align: left;
+	white-space: nowrap;
+}
+
+@media screen and (min-width: 768px) {
+	.ourServiesCard {
+		min-width: 220px;
+		padding: var(--spacing-md) var(--spacing-lg);
+		gap: var(--spacing-md);
+	}
+
+	.serviceIcon svg {
+		width: 28px !important;
+		height: 28px !important;
+	}
+
+	.serviceTitle {
+		font-size: 14px;
+	}
+}
+
+.testimonialHeader {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 40px 20px 20px;
+	text-align: center;
+}
+
+.testimonialTitle {
+	font-size: 24px;
+	font-weight: 700;
+	color: #2a4d9b;
+	margin: 0;
+	position: relative;
+	padding-bottom: 10px;
+}
+
+.testimonialTitle::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 60px;
+	height: 3px;
+	background-color: #2a4d9b;
+	border-radius: 2px;
+}
+
+@media screen and (min-width: 768px) {
+	.testimonialTitle {
+		font-size: 32px;
+	}
+}

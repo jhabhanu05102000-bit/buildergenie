@@ -1,0 +1,30 @@
+.servicesPageWrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.content {
+  padding-top: 100px; /* Space for fixed navbar */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a365d;
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+  .pageTitle {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .content {
+    padding-top: 80px;
+  }
+}

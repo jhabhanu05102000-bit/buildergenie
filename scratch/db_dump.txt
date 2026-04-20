@@ -1,0 +1,56 @@
+Total Categories: 11
+
+Category: Painting (ID: ac97da4b-0d07-4591-ac02-63eea3016390)
+Subcategories: 1
+  - Subcategory: Standard Painting (Products: 1)
+    * Product: Premium Painting Package
+
+Category: False Ceiling (ID: 517f9b7e-5d56-4eca-b83c-0fe846f4fe47)
+Subcategories: 1
+  - Subcategory: Standard False Ceiling (Products: 1)
+    * Product: Premium False Ceiling Package
+
+Category: Flooring (ID: 8ad0e0e8-ca96-4cb4-8998-0f4c5db941fe)
+Subcategories: 1
+  - Subcategory: Standard Flooring (Products: 1)
+    * Product: Premium Flooring Package
+
+Category: Door (ID: 6cf508da-6198-4a4d-9d04-209982d4049c)
+Subcategories: 1
+  - Subcategory: Standard Door (Products: 1)
+    * Product: Premium Door Package
+
+Category: Wardrobe (ID: 63b4e349-71cc-4997-b42d-e32ef0e2f339)
+Subcategories: 1
+  - Subcategory: Standard Wardrobe (Products: 1)
+    * Product: Premium Wardrobe Package
+
+Category: TV Unit (ID: 4e104d27-fbb9-4fd4-a171-dd5f2d4aa70e)
+Subcategories: 1
+  - Subcategory: Standard TV Unit (Products: 1)
+    * Product: Premium TV Unit Package
+
+Category: Window (ID: f26a8262-66c1-45f8-a309-7e8a3af76ed2)
+Subcategories: 1
+  - Subcategory: Standard Window (Products: 1)
+    * Product: Premium Window Package
+
+Category: Kitchen Work (ID: 212ec909-ccb7-46dc-a0fd-5ddeb77f096d)
+Subcategories: 1
+  - Subcategory: Standard Kitchen Work (Products: 1)
+    * Product: Premium Kitchen Work Package
+
+Category: Wall Decor (ID: f61d6d40-09fc-4c08-ac21-fecb3e6fb278)
+Subcategories: 1
+  - Subcategory: Standard Wall Decor (Products: 1)
+    * Product: Premium Wall Decor Package
+
+Category: Bathroom Work (ID: 0bae218c-eb9a-44a2-8780-b356647943f1)
+Subcategories: 1
+  - Subcategory: Standard Bathroom Work (Products: 1)
+    * Product: Premium Bathroom Work Package
+
+Category: Electrical Work (ID: d1126d92-ff73-480a-8132-da714c8a932c)
+Subcategories: 1
+  - Subcategory: Standard Electrical Work (Products: 1)
+    * Product: Premium Electrical Work Package

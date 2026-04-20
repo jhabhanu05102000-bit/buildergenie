@@ -1,0 +1,89 @@
+.wrapper {
+	padding: 60px 20px;
+	text-align: center;
+	background: #f9fafb;
+}
+
+.heading {
+	font-size: 32px;
+	font-weight: 600;
+	margin-bottom: 10px;
+	color: black;
+}
+
+.subtext {
+	color: #666;
+	max-width: 600px;
+	margin: 0 auto 40px;
+	font-size: 14px;
+}
+
+/* ===== CAROUSEL BASE ===== */
+.carousel {
+	display: flex;
+	gap: 16px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	padding-bottom: 10px;
+}
+
+.carousel::-webkit-scrollbar {
+	display: none;
+}
+
+/* ===== CARD ===== */
+.card {
+	min-width: 85%;
+	background: #fff;
+	padding: 20px;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+	text-align: left;
+	scroll-snap-align: start;
+}
+
+.icon {
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #f1f5f9;
+	border-radius: 10px;
+	font-size: 18px;
+	margin-bottom: 12px;
+}
+
+.card h3 {
+	font-size: 16px;
+	margin-bottom: 6px;
+	color: black;
+}
+
+.card p {
+	font-size: 13px;
+	color: #666;
+}
+
+/* ===== TABLET ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.card {
+		min-width: 60%;
+	}
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 1024px) {
+
+	.carousel {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 20px;
+		overflow: visible;
+	}
+
+	.card {
+		min-width: auto;
+	}
+}

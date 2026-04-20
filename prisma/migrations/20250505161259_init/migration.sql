@@ -1,0 +1,15 @@
+-- DropForeignKey
+ALTER TABLE "Product" DROP CONSTRAINT "Product_vendor_id_fkey";
+
+-- AlterTable
+ALTER TABLE "Product" ALTER COLUMN "category_id" DROP NOT NULL,
+ALTER COLUMN "slug" DROP NOT NULL,
+ALTER COLUMN "updated_at" SET DEFAULT CURRENT_TIMESTAMP,
+ALTER COLUMN "vendor_id" DROP NOT NULL;
+
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "phone" DROP NOT NULL,
+ALTER COLUMN "updated_at" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AddForeignKey
+ALTER TABLE "Product" ADD CONSTRAINT "Product_vendor_id_fkey" FOREIGN KEY ("vendor_id") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;

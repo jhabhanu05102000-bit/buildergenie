@@ -1,0 +1,21 @@
+/* ========== SECTION WRAPPER - MOBILE FIRST ========== */
+
+.sectionWrapper {
+	width: 100%;
+	height: 100%;
+	padding: var(--spacing-xl) var(--padding-mobile);
+}
+
+@media (min-width: 768px) {
+	.sectionWrapper {
+		padding: var(--spacing-2xl) var(--padding-tablet);
+	}
+}
+
+@media (min-width: 1024px) {
+	.sectionWrapper {
+		padding: var(--spacing-3xl) var(--padding-desktop);
+		max-width: 1440px;
+		margin: 0 auto;
+	}
+}

@@ -1,0 +1,482 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 100px; /* Increased to ensure clearance of navbar */
+  padding: 20px;
+  background-color: #fcfcfc;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.header {
+  margin-bottom: 30px;
+  padding: 10px 0;
+  display: block;
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.backButtonIcon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.backButtonIcon:hover {
+  transform: scale(1.1);
+}
+
+.header h1 {
+  margin: 0 0 5px 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1d366e;
+  display: block;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 5px 0 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.estimateContent {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-bottom: 120px;
+}
+
+.roomSection {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.roomHeader {
+  background: #000;
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.roomHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.roomTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ddd;
+}
+
+.roomTags {
+  display: flex;
+  gap: 8px;
+}
+
+.roomTag {
+  background: #333;
+  color: #ddd;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.roomTagPrice {
+  background: #333;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.roomHeaderRight {
+  display: flex;
+  align-items: center;
+}
+
+.roomContent {
+  padding: 0;
+}
+
+.categorySection {
+  padding: 20px;
+  border-bottom: 1px solid #efefef;
+}
+
+.categorySection:last-child {
+  border-bottom: none;
+}
+
+.categoryTitle {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.tableContainer {
+  overflow-x: auto;
+  margin-bottom: 15px;
+}
+
+.estimateTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.estimateTable th {
+  text-align: left;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #999;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.estimateTable td {
+  padding: 20px 0;
+  border-bottom: 1px solid #f9f9f9;
+  vertical-align: middle;
+}
+
+.productCell { min-width: 300px; }
+.quantityCell { width: 100px; text-align: center; }
+.priceCell { width: 150px; text-align: center; }
+.totalCell { width: 150px; text-align: right; }
+
+.productInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.productImage {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+.productName {
+  font-weight: 600;
+  font-size: 14px;
+  color: #000;
+}
+
+.productDescription {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.quantityCell {
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+}
+
+.priceContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mainPrice {
+  color: #22c55e;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.perUnitText {
+  color: #888;
+  font-size: 10px;
+}
+
+.totalCell {
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+}
+
+.categoryTotalBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #eff6ff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.categoryTotalLabel {
+  font-weight: 600;
+  color: #1e40af;
+  font-size: 14px;
+}
+
+.categoryTotalPrice {
+  font-weight: 700;
+  color: #3b82f6;
+  font-size: 16px;
+}
+
+/* Mockup Button Group */
+.mockupButtonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  margin-top: 10px;
+}
+
+.btnBackMockup {
+  background: white;
+  border: 1px solid #ddd;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.savePromptText {
+  font-size: 12px;
+  color: #888;
+  flex: 1;
+  text-align: center;
+}
+
+.btnSaveMockup {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Footer Sticky */
+.footerSticky {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding: 30px 0;
+  z-index: 100;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.footerFlex {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.disclaimerContainer {
+  max-width: 400px;
+  background: #eff6ff;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+.disclaimerText {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.grandTotalContainer {
+  text-align: right;
+}
+
+.totalHeading {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.grandTotalPrice {
+  font-size: 36px;
+  font-weight: 800;
+  color: #000;
+}
+
+/* Loading helper */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  font-size: 18px;
+  color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 10px;
+  }
+  
+  .header h1 {
+    font-size: 22px;
+  }
+  
+  .roomHeader {
+    padding: 12px 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .roomHeaderRight {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .roomTitle {
+    font-size: 16px;
+  }
+  
+  .roomTags {
+    flex-wrap: wrap;
+  }
+  
+  .tableContainer {
+    margin: 0 -10px;
+  }
+  
+  .estimateTable {
+    min-width: 600px;
+    padding: 0 10px;
+  }
+  
+  .footerFlex {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .disclaimerContainer {
+    max-width: 100%;
+  }
+  
+  .grandTotalContainer {
+    text-align: center;
+  }
+  
+  .grandTotalPrice {
+    font-size: 28px;
+  }
+  
+  .mockupButtonGroup {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .btnBackMockup, .btnSaveMockup {
+    width: 100%;
+  }
+}
+
+/* ❌ by default mobile cards hidden */
+.mobileCardWrapper {
+  display: none;
+}
+
+/* ===== MOBILE ONLY ===== */
+@media (max-width: 768px) {
+
+  /* ❌ hide table */
+  .tableContainer {
+    display: none;
+  }
+
+  /* ✅ show mobile cards */
+  .mobileCardWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobileCard {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #eee;
+  }
+
+  .mobileTop {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mobileImage {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .mobileTitle {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobileDesc {
+    font-size: 12px;
+    color: #777;
+  }
+
+  .mobileRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 4px 0;
+  }
+
+  .mobileRowTotal {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+}

@@ -1,0 +1,34 @@
+.whatsappButton {
+	position: fixed;
+	bottom: 180px; /* Position it above the Tidio chat */
+	right: 20px;
+	z-index: 999;
+	cursor: pointer;
+	transition: transform 0.3s ease;
+	/* background: #25D366; */
+	border-radius: 50%;
+	padding: 10px;
+}
+
+.whatsappButton:hover {
+	transform: scale(1.1);
+}
+
+.whatsappIcon {
+	width: 50px !important;
+	height: 50px !important;
+	object-fit: contain;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+	.whatsappButton {
+		bottom: 180px; /* Keep it high enough to clear Tidio on mobile */
+		right: 15px;
+	}
+
+	.whatsappIcon {
+		width: 40px !important;
+		height: 40px !important;
+	}
+}

@@ -1,0 +1,248 @@
+/* ========== MOBILE MENU OVERLAY ========== */
+
+.overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity var(--transition-base), visibility var(--transition-base);
+	z-index: var(--z-modal-backdrop);
+	backdrop-filter: blur(4px);
+}
+
+.overlayOpen {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* ========== MOBILE MENU DRAWER ========== */
+
+.mobileMenu {
+	position: fixed;
+	top: 0;
+	right: 0;
+	width: 85%;
+	max-width: 360px;
+	height: 100vh;
+	background-color: var(--color-background);
+	box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+	transform: translateX(100%);
+	transition: transform var(--transition-base);
+	z-index: var(--z-modal);
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+}
+
+.mobileMenuOpen {
+	transform: translateX(0);
+}
+
+/* Close Button */
+.closeBtn {
+	position: absolute;
+	top: var(--spacing-md);
+	right: var(--spacing-md);
+	background: none;
+	border: none;
+	font-size: var(--font-size-3xl);
+	color: var(--color-text-primary);
+	cursor: pointer;
+	padding: var(--spacing-sm);
+	border-radius: var(--radius-md);
+	transition: all var(--transition-base);
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+}
+
+.closeBtn:hover {
+	background-color: var(--color-background-gray);
+	color: var(--color-primary);
+}
+
+/* ========== USER SECTION (Logged In) ========== */
+
+.userSection {
+	padding: var(--spacing-3xl) var(--spacing-lg) var(--spacing-lg);
+	border-bottom: 1px solid var(--color-border-light);
+	background: var(--color-background-gray);
+}
+
+.userInfo {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-md);
+}
+
+.userAvatar {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--color-primary);
+	color: var(--color-text-light);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weight-semibold);
+	flex-shrink: 0;
+	border: 2px solid var(--color-background);
+	box-shadow: var(--shadow-sm);
+}
+
+.userDetails {
+	flex: 1;
+	min-width: 0;
+}
+
+.userName {
+	font-size: var(--font-size-lg);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text-primary);
+	margin-bottom: var(--spacing-xs);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.userEmail {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ========== NAVIGATION ITEMS ========== */
+
+.mobileNavItems {
+	list-style: none;
+	margin: 0;
+	padding: var(--spacing-lg) 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.mobileNavItems li {
+	margin: 0;
+	padding: 0;
+}
+
+.mobileNavLink {
+	width: 100%;
+	padding: var(--spacing-md) var(--spacing-lg);
+	text-align: left;
+	background: none;
+	border: none;
+	color: var(--color-text-primary);
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-medium);
+	cursor: pointer;
+	transition: all var(--transition-base);
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-md);
+	text-decoration: none;
+	border-bottom: 1px solid var(--color-border-light);
+}
+
+.mobileNavLink:hover,
+.mobileNavLink:active {
+	background-color: var(--color-background-gray);
+	color: var(--color-primary);
+}
+
+.mobileNavLink:last-child {
+	border-bottom: none;
+}
+
+.mobileNavLink svg {
+	font-size: var(--font-size-lg);
+	color: var(--color-primary);
+}
+
+/* ========== AUTH SECTION ========== */
+
+.authSection {
+	padding: var(--spacing-lg);
+	margin-top: auto;
+	border-top: 1px solid var(--color-border-light);
+	background: var(--color-background-gray);
+}
+
+.loginButton,
+.logoutButton {
+	width: 100%;
+	padding: var(--spacing-md) var(--spacing-lg);
+	border: none;
+	border-radius: var(--radius-md);
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	cursor: pointer;
+	transition: all var(--transition-base);
+	text-align: center;
+}
+
+.loginButton {
+	background: var(--color-primary);
+	color: var(--color-text-light);
+	box-shadow: var(--shadow-sm);
+}
+
+.loginButton:hover {
+	background: var(--color-primary-dark);
+	box-shadow: var(--shadow-md);
+	transform: translateY(-1px);
+}
+
+.logoutButton {
+	background: var(--color-background);
+	color: var(--color-error);
+	border: 1px solid var(--color-border-light);
+}
+
+.logoutButton:hover {
+	background: rgba(239, 68, 68, 0.05);
+	border-color: var(--color-error);
+}
+
+.authButtonsMobile {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-md);
+	width: 100%;
+}
+
+.deleteButtonMobile {
+	width: 100%;
+	padding: var(--spacing-md);
+	background-color: transparent;
+	color: #dc2626;
+	border: 1px solid #dc2626;
+	border-radius: var(--radius-md);
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	cursor: pointer;
+	transition: all var(--transition-base);
+	text-align: center;
+}
+
+.deleteButtonMobile:hover {
+	background-color: rgba(220, 38, 38, 0.05);
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (min-width: 1024px) {
+	.overlay {
+		display: none;
+	}
+}

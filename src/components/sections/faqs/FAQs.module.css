@@ -1,0 +1,223 @@
+/* ========== FAQS - MOBILE FIRST ========== */
+
+.faqs {
+	padding: var(--spacing-4xl) var(--spacing-md);
+	background-color: var(--color-background-gray);
+	position: relative;
+}
+
+.header {
+	text-align: center;
+	margin-bottom: var(--spacing-3xl);
+}
+
+.heading {
+	font-family: var(--font-family-primary);
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weight-bold);
+	color: black;
+	margin: 0 0 var(--spacing-md) 0;
+	line-height: var(--line-height-tight);
+	padding-top: 25px;
+}
+
+.description {
+	font-family: var(--font-family-secondary);
+	font-size: var(--font-size-base);
+	color: black;
+	margin: 0 auto;
+	text-align: center;
+	line-height: var(--line-height-relaxed);
+	padding: 0 var(--spacing-md);
+}
+
+.container {
+	max-width: 1440px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--spacing-md);
+}
+
+.faqItem {
+	background: var(--color-background);
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-md);
+	box-shadow: var(--shadow-md);
+	transition: all var(--transition-base);
+	cursor: pointer;
+	overflow: hidden;
+	border: 1px solid var(--color-border-light);
+}
+
+.faqItem:hover {
+	box-shadow: var(--shadow-lg);
+	transform: translateY(-2px);
+	border-color:black;
+}
+
+.faqItem.active {
+	box-shadow: var(--shadow-xl);
+	border-color: black;
+}
+
+.questionWrapper {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--spacing-md);
+}
+
+.questionContent {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+	flex: 1;
+}
+
+.faqNumber {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--color-background-light);
+	color: black;
+	font-family: var(--font-family-primary);
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-bold);
+	flex-shrink: 0;
+}
+
+
+.question {
+	font-family: var(--font-family-primary);
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	color: black;
+	margin: 0;
+	line-height: var(--line-height-tight);
+	flex: 1;
+	text-align: left;
+}
+
+.chevron {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--color-text-tertiary);
+	transition: transform var(--transition-base);
+}
+
+.chevronIcon {
+	font-size: var(--font-size-sm);
+	transition: transform var(--transition-base);
+}
+
+.faqItem.active .chevron {
+	color: var(--color-primary);
+}
+
+.answerWrapper {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease;
+}
+
+.answerWrapper.open {
+	max-height: 500px;
+}
+
+.answer {
+	font-family: var(--font-family-secondary);
+	color: var(--color-text-secondary);
+	line-height: var(--line-height-relaxed);
+	font-size: var(--font-size-sm);
+	padding: 0;
+	margin: var(--spacing-md) 0 0 0;
+	text-align: left;
+}
+
+/* ========== TABLET (768px and up) ========== */
+@media (min-width: 768px) {
+	.faqs {
+		padding: var(--spacing-5xl) var(--spacing-2xl);
+	}
+
+	.heading {
+		font-size: var(--font-size-3xl);
+	}
+
+	.description {
+		font-size: var(--font-size-lg);
+	}
+
+	.container {
+		gap: var(--spacing-lg);
+	}
+
+	.faqItem {
+		padding: var(--spacing-xl);
+	}
+
+	.faqNumber {
+		width: 36px;
+		height: 36px;
+		font-size: var(--font-size-base);
+	}
+
+	.question {
+		font-size: var(--font-size-lg);
+	}
+
+	.answer {
+		font-size: var(--font-size-base);
+		margin-top: var(--spacing-lg);
+	}
+}
+
+/* ========== DESKTOP (1024px and up) ========== */
+@media (min-width: 1024px) {
+	.faqs {
+		padding: var(--spacing-6xl) var(--spacing-4xl);
+	}
+
+	.header {
+		margin-bottom: var(--spacing-4xl);
+	}
+
+	.heading {
+		font-size: var(--font-size-4xl);
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.description {
+		font-size: var(--font-size-lg);
+		max-width: 900px;
+	}
+
+	.container {
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--spacing-xl);
+	}
+
+	.faqItem {
+		padding: var(--spacing-xl) var(--spacing-2xl);
+	}
+
+	.faqNumber {
+		width: 40px;
+		height: 40px;
+	}
+
+	.question {
+		font-size: var(--font-size-lg);
+	}
+
+	.answer {
+		font-size: var(--font-size-base);
+		margin-top: var(--spacing-lg);
+	}
+}
