@@ -32,7 +32,7 @@ yarn-error.log*
 
 # env files
 .env*
-current-data.json
+# current-data.json
 
 # vercel
 .vercel
